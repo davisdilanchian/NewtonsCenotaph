@@ -53,8 +53,14 @@
   #about { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: 14px; justify-items: center; padding-bottom: 6px;
            -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
   #intro p { margin: 0; max-width: 54ch; color: var(--dim); font-size: 15px; line-height: 1.55; }
-  #bar { width: min(320px, 70vw); height: 1px; background: var(--line); }
-  #bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .25s; }
+  /* loading: a box where Enter will be, filling as the model arrives, with a sheen passing over it so it plainly is at work */
+  #bar { position: relative; flex: none; overflow: hidden; min-width: 240px; padding: 12px 34px; border: 1px solid var(--dim); font: 400 19px var(--serif); letter-spacing: .04em; }
+  #bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(242, 236, 224, .26); transition: width .25s; }
+  #bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 35%, rgba(242, 236, 224, .2) 50%, transparent 65%); transform: translateX(-100%); animation: sweep 1.5s ease-in-out infinite; }
+  #bar span { position: relative; }
+  #bar b { font-weight: 400; font-variant-numeric: tabular-nums; display: inline-block; min-width: 3.2ch; text-align: right; }
+  @keyframes sweep { to { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { #bar::after { animation: none; } }
   #enter { padding: 12px 34px; border: 1px solid var(--ink); font: 400 19px var(--serif); letter-spacing: .04em; transition: background .2s, color .2s; }
   #enter:hover, #enter:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
   #enter[hidden] { display: none; }
@@ -113,7 +119,7 @@
     #intro h1 { font-size: clamp(26px, 8vw, 34px); }
     #about { flex: 1 1 auto; align-content: start; justify-items: stretch; gap: 10px; width: 100%; padding-bottom: 20px; }
     #intro p { text-align: left; font-size: 13.5px; line-height: 1.45; }
-    #enter { width: 100%; }
+    #enter, #bar { width: 100%; }
   }
 </style>
 </head>
@@ -132,7 +138,7 @@
   <p>The music is the opening of Haydn’s <i>Creation</i> (1798): chaos, and then “Let there be light”, the words Alexander Pope turned into Newton’s epitaph: “Nature and Nature’s laws lay hid in night; God said, Let Newton be! and all was light.”</p>
   </div>
   <a class="follow" href="https://x.com/davisdilanchian" target="_blank" rel="noopener">Follow me on X, @davisdilanchian</a>
-  <div id="bar"><i></i></div>
+  <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><span>Loading <b>0%</b></span></div>
   <button id="enter" hidden>Enter</button>
   <div id="err" hidden></div>
 </div>

@@ -487,7 +487,8 @@ function toggleMusic() {
 }
 
 async function start() {
-  world = await loadWorld(renderer, (f) => { $('bar').firstElementChild.style.width = `${Math.round(f * 100)}%`; });
+  const bar = $('bar'), shown = (f) => { const pc = Math.round(f * 100); bar.firstElementChild.style.width = `${pc}%`; bar.querySelector('b').textContent = `${pc}%`; bar.setAttribute('aria-valuenow', pc); };
+  world = await loadWorld(renderer, shown);
   player = new Player({ bvh: world.bvh, groundHeight, treeHash: world.trees.hash });
   bindControls();
 
