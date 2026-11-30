@@ -369,6 +369,7 @@ function tick(dt, draw = true) {
   if (inVoid !== wasInVoid) { wasInVoid = inVoid; shadowClock = 0; }
   world.shadowsClose(inVoid);
   world.showVault(inVoid || shaftLight > 0 || underground() || inCrypt());
+  world.hazy(!(inVoid || underground() || inCrypt()));
   // the bores' light rises and falls over a second and a half, seen from the passage as well as inside
   const near = inVoid || (underground() && Math.hypot(p.x, p.z) < 90);
   shaftLight = clamp(shaftLight + (near ? dt : -dt) / 1.5, 0, 1);

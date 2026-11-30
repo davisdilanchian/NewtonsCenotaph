@@ -1099,6 +1099,7 @@ export async function loadWorld(renderer, onProgress) {
   placeSun(0.2);
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0xc9d2dc, 0.0012);   // aerial haze at the ground; its colour follows the sun
+  const HAZE = 0.0012;
 
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0, ...o });   // matte: weathered limestone has no sheen
   const LIMESTONE = 0xfbf3ef;      // warms and tones down the neutral stone textures
@@ -1363,6 +1364,8 @@ export async function loadWorld(renderer, onProgress) {
   };
   // what the shade in corners is measured from: the stone and the ground, solid and lit as stone
   scene.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.material.isMeshStandardMaterial && !o.material.alphaTest && !o.material.transparent) o.layers.enable(OCCLUDERS); });
-  return { grain: GRAIN, loadDetail, birds, scene, bvh, trees, showVault, setQuality, water, sky, fire, visitors, sun, setSun, refresh, shadowsClose, lamps, shafts, tomb, sunStrength: () => sunStrength };
+  /** Haze is air out of doors: in the sphere, the passages and the crypt it would only grey the dark. */
+  const hazy = (on) => { scene.fog.density = on ? HAZE : 0; };
+  return { grain: GRAIN, loadDetail, hazy, birds, scene, bvh, trees, showVault, setQuality, water, sky, fire, visitors, sun, setSun, refresh, shadowsClose, lamps, shafts, tomb, sunStrength: () => sunStrength };
 
 }
