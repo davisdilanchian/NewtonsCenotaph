@@ -1145,18 +1145,24 @@ def lion_mesh(name="lion"):
     return out
 
 def inscription(c, M):
-    """Three lines in the core's face below the bridge, wrapped round the cylinder. His name stands as
-    on his tomb in Westminster Abbey, ISAACVS NEWTON, and the last words echo its epitaph. The block is
-    sized to the wall, its name a little over a tenth of the wall's height, and set a little above the
-    middle of the bare face between the arch and the shade of the cornice, as an inscription sits in a
-    classical frieze."""
+    """Three lines in the core's face below the bridge, wrapped round the cylinder, where the elevation
+    (sheet 03) draws them: three faint strokes just under the shade of the cornice, centred on the axis.
+    Measured on the sheet (1 px = 0.196 m), their middles stand at 36.6, 35.3 and 33.75 m, and they run
+    21.6, 34.9 and 26.6 m long, the middle line the longest. The letters fill those lengths as widely
+    spaced Roman capitals: 1.1 m tall for the name, 0.9 m for the rest, which leaves a clear gap between
+    the lines at the sheet's pitch. His name stands as on his tomb in Westminster Abbey, ISAACVS NEWTON,
+    and the last words echo its epitaph. The sizes and spacings are for Times New Roman, whose capitals
+    stand at 0.504 of the font size; the spacing was solved so each line comes out at its measured length."""
     path = "/System/Library/Fonts/Supplemental/Times New Roman.ttf"
     font = bpy.data.fonts.load(path) if os.path.exists(path) else None
     r = D["core_R"]
     bm = bmesh.new()
-    for text, size, z in (("ISAACVS NEWTON", 4.4, 30.6), ("QVI NATVRAE LEGES PATEFECIT", 2.6, 25.9), ("HVMANI GENERIS DECVS", 2.6, 22.3)):
+    lines = (("ISAACVS NEWTON", 1.1, 36.63, 1.481), ("QVI NATVRAE LEGES PATEFECIT", 0.9, 35.26, 1.571), ("HVMANI GENERIS DECVS", 0.9, 33.75, 1.587))
+    for text, cap, mid, spacing in lines:
+        size, z = cap / 0.504, mid - cap / 2           # z is the baseline
         cu = bpy.data.curves.new("line", "FONT")
-        cu.body = text; cu.size = size; cu.align_x = "CENTER"; cu.extrude = 0.025; cu.resolution_u = 4; cu.space_character = 1.14
+        cu.body = text; cu.size = size; cu.align_x = "CENTER"; cu.extrude = 0.025; cu.resolution_u = 4
+        cu.space_character = spacing; cu.space_word = spacing / 1.14
         if font:
             cu.font = font
         ob = bpy.data.objects.new("line", cu); bpy.context.collection.objects.link(ob)
